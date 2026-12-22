@@ -96,13 +96,13 @@ const CONFIG = {
   },
 
   /* ── 글 (자료) ─────────────────────────────────────────────────────────
-   *  openAt 은 1/5(화) 무료 라이브 기준 (D-7 12/29 · D-5 12/31 · D-3 1/2 · D-2 1/3 · D-1 1/4 · D-day 1/5, 모두 오후 5시)
+   *  openAt 은 1/5(화) 무료 라이브 기준 (① 상시 공개 · ② D-7 12/29 · ③ D-5 12/31 · ④ D-3 1/2 · ⑤ D-2 1/3 · ⑥ D-1 1/4 · ⑦ D-day 1/5, 모두 오후 5시)
    *  ⚠ 링크·영상·후기는 아직 7기 자료 그대로입니다. 열리는 시각 전에 새 자료로 바꿔 주세요 */
   items: [
 
     /* ① ------------------------------------------------------------------ */
     {
-      n: 1, slug: "d7", kind: "자료집", when: "입장 즉시", icon: "📒",   // 잠금 없이 지금부터 공개
+      n: 1, slug: "start", kind: "자료집", when: "입장 즉시", icon: "📒",   // 잠금 없이 지금부터 공개
       title: "미니 전자책 3종 + GPTs 5종",
       cta:   { label: "비밀 자료집 열기", icon: "📒", url: "https://vo.la/tAVjyRL" },
       links: [
@@ -123,7 +123,7 @@ const CONFIG = {
 
     /* ② ------------------------------------------------------------------ */
     {
-      n: 2, slug: "d5", kind: "전자책", when: "12/31(목) 공개", date: "2026-12-31", openAt: "2026-12-31T17:00", thumb: "images/thumb-02.jpg",   // D-5
+      n: 2, slug: "d7", kind: "전자책", when: "12/29(화) 공개", date: "2026-12-29", openAt: "2026-12-29T17:00", thumb: "images/thumb-02.jpg",   /* D-7 */
       title: "사전 전자책 「블로그는 끝났다는 말, 저는 15년째 듣고 있습니다」",
       cta:   { label: "전자책 PDF 열기", icon: "📕", url: "https://m.site.naver.com/2kOYW" },          // 문자와 같은 네이버 단축 링크 → 드라이브 D-6 파일
       preview: { type: "gdrive", id: "1kP0TKghvOT_6STQcGWBr46730eCKQchs",   // 문자 링크(2kOYW)가 가리키는 드라이브 파일과 같게 유지
@@ -147,7 +147,7 @@ const CONFIG = {
 
     /* ③ ------------------------------------------------------------------ */
     {
-      n: 3, slug: "d3", kind: "Q&A", when: "1/2(토) 공개", date: "2027-01-02", openAt: "2027-01-02T17:00", thumb: "images/thumb-03.jpg",   // D-3
+      n: 3, slug: "d5", kind: "Q&A", when: "12/31(목) 공개", date: "2026-12-31", openAt: "2026-12-31T17:00", thumb: "images/thumb-03.jpg",   /* D-5 */
       title: "블로그 수익화, 자주 묻는 질문 TOP5",
       /* 질문 TOP5 팝업 화면 (레퍼런스: "원장님들이 가장 많이 묻는 질문 TOP5")
        *  count 에 "173명 질문"처럼 넣으면 질문 아래에 표시됩니다 (비워 두면 안 보임)
@@ -198,7 +198,7 @@ const CONFIG = {
 
     /* ④ ------------------------------------------------------------------ */
     {
-      n: 4, slug: "d2", kind: "영상", when: "1/3(일) 공개", date: "2027-01-03", openAt: "2027-01-03T17:00",   /* D-2 */ thumb: "https://i.ytimg.com/vi/oag00sYgPh0/maxresdefault.jpg",
+      n: 4, slug: "d3", kind: "영상", when: "1/2(토) 공개", date: "2027-01-02", openAt: "2027-01-02T17:00", thumb: "https://i.ytimg.com/vi/oag00sYgPh0/maxresdefault.jpg",   /* D-3 */
       title: "당장 내일 블로그로 생활비 아끼는 법(영상 공개)",
       video: { type: "youtube", id: "oag00sYgPh0",
                title: "블로그 부업 현실 수익, 터무니없는 숫자 말고 월 200만 원 만든 과정 그대로" },
@@ -216,7 +216,7 @@ const CONFIG = {
 
     /* ⑤ ------------------------------------------------------------------ */
     {
-      n: 5, slug: "d1", kind: "영상", when: "1/4(월) 공개", date: "2027-01-04", openAt: "2027-01-04T17:00", thumb: "images/thumb-05.jpg",   // D-1
+      n: 5, slug: "d2", kind: "영상", when: "1/3(일) 공개", date: "2027-01-03", openAt: "2027-01-03T17:00", thumb: "images/thumb-05.jpg",   /* D-2 */
       title: "월 100 이상 버는 블로거는 어떻게 할까? <인터뷰 공개>",
       video: { type: "link", url: "https://m.site.naver.com/2insB", thumb: "images/thumb-05.jpg",
                title: "수강생 인터뷰 | 프드프",
@@ -237,7 +237,7 @@ const CONFIG = {
 
     /* ⑥ ------------------------------------------------------------------ */
     {
-      n: 6, slug: "review", kind: "후기", when: "1/4(월) 공개", date: "2027-01-04", openAt: "2027-01-04T17:00", thumb: "images/review-actionwords.jpg",   // D-1
+      n: 6, slug: "d1", kind: "후기", when: "1/4(월) 공개", date: "2027-01-04", openAt: "2027-01-04T17:00", thumb: "images/review-actionwords.jpg",   /* D-1 */
       title: "블로그로 돈 버는 사람들의 이야기",
       links: [
         { label: "✨️ 월 200만원 해내버렸습니다.. (서울특파원님)", type: "blog", domain: "blog.naver.com",
@@ -268,7 +268,7 @@ const CONFIG = {
 
     /* ⑦ ------------------------------------------------------------------ */
     {
-      n: 7, slug: "dday", kind: "영상", when: "1/5(화) 공개", date: "2027-01-05", openAt: "2027-01-05T17:00", thumb: "images/thumb-07.jpg",   // D-day
+      n: 7, slug: "dday", kind: "영상", when: "1/5(화) 공개", date: "2027-01-05", openAt: "2027-01-05T17:00", thumb: "images/thumb-07.jpg",   /* D-day */
       title: "[자청X노마케터스] 딱 1번배워 평생 써먹는 블로그 수익화",
       video: { type: "link", url: "https://m.site.naver.com/2isNE", thumb: "images/thumb-07.jpg",
                title: "노마×자청 대표님 인터뷰 | 프드프",
