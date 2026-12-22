@@ -784,10 +784,10 @@ function render(target){
     : '<div class="player" id="player"><div class="pph"><span class="lvb">LIVE</span><span class="pbtn">▶</span><b>'+esc(dLabel)+' '+esc(liveTimeText())+'</b><small id="pphSub">이 화면에서 바로 라이브가 시작됩니다</small></div></div>';
   h += '<p class="status" id="status"></p><p class="when" id="when"></p><div class="actions" id="heroActs"></div>';
   if(surveyOpen()) h += surveyHTML();
-  /* 강사 소개 — 사전 설문 바로 아래 */
-  var W = CONFIG.instructor;
+  /* 강사 소개 — 자료 목록·질문 버튼 아래에 붙인다 */
+  var W = CONFIG.instructor, whoH = "";
   if(W){
-    h += '<section class="block who" id="who">'+(W.photo?'<div class="who-photo"><img src="'+esc(W.photo)+'" alt="'+esc(W.name)+'" loading="lazy"></div>':'')+'<div><span class="sec-k">강사</span><h2>'+esc(W.name)+'</h2>'+
+    whoH = '<section class="block who" id="who">'+(W.photo?'<div class="who-photo"><img src="'+esc(W.photo)+'" alt="'+esc(W.name)+'" loading="lazy"></div>':'')+'<div><span class="sec-k">강사</span><h2>'+esc(W.name)+'</h2>'+
          '<p class="role">'+esc(W.role||"")+'</p><p class="line">'+md(W.line||"")+'</p><ul class="stats">'+(W.stats||[]).map(function(s){ return '<li><b>'+esc(s.n)+'<i>'+esc(s.unit||"")+'</i></b><small>'+esc(s.label)+'</small></li>'; }).join("")+'</ul>'+
          (W.source?'<p class="srcn">출처 · '+esc(W.source)+'</p>':'')+'</div></section>';
   }
@@ -808,7 +808,7 @@ function render(target){
     h += '<p class="chain">'+S.steps.map(function(s){ return '<a href="#item-'+s.item+'" data-step="'+s.item+'">"'+esc(s.text)+'"</a>'; }).join(' <span class="ar">→</span> ')+
          (S.finale?' <span class="ar">→</span> <strong>'+esc(S.finale)+'</strong>':'')+'</p>';
   }
-  h += '<div class="grid">'+ITEMS.map(function(it,i){ return tileHTML(it,i); }).join("")+'</div>'+askHTML()+'</section>';
+  h += '<div class="grid">'+ITEMS.map(function(it,i){ return tileHTML(it,i); }).join("")+'</div>'+askHTML()+'</section>'+whoH;
 
   if(G.routes && G.routes.length && shown(G)){
     h += '<section class="block guide reveal" aria-label="보는 방법"><div class="bh"><span class="ic">❓</span>'+esc(G.heading||"")+'</div><div class="tabs">';
