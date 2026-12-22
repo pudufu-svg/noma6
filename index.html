@@ -385,6 +385,11 @@ body{overflow-x:clip}
 .lockbox b{display:block;font-size:16.5px;color:var(--yellow);letter-spacing:-.02em}
 .lockbox p{margin:4px 0 0;font-size:14.5px;line-height:1.6;color:var(--ink-2);word-break:keep-all}
 /* 사전 설문 */
+.askw{margin:22px 0 0}
+.askn{margin:14px 0 0;text-align:center;font-size:15px;font-weight:700;line-height:1.6;color:var(--ink-2);word-break:keep-all}
+.askb{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:9px;min-height:64px;padding:14px 18px;border-radius:18px;background:linear-gradient(180deg,#ffe27a,#ffc42e);color:#231a00;font-size:18px;font-weight:900;letter-spacing:-.03em;line-height:1.35;text-align:center;text-decoration:none;word-break:keep-all;animation:askglow 1.8s ease-in-out infinite}
+.askb::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:32%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:skewX(-18deg);animation:shine 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes askglow{0%,100%{box-shadow:0 0 0 0 rgba(255,201,77,.5),0 12px 30px -12px rgba(255,196,46,.7)}50%{box-shadow:0 0 0 7px rgba(255,201,77,.16),0 14px 44px -8px rgba(255,196,46,1)}}
 .survey{margin:18px 0 0;padding:20px 18px 18px;border-radius:var(--radius);text-align:center;background:linear-gradient(160deg,#173a26 0%,#121a15 75%);border:1px solid rgba(3,199,90,.55);box-shadow:0 22px 48px -30px rgba(3,199,90,.9)}
 .survey .sk{display:inline-block;font-size:12.5px;font-weight:900;color:#04170c;background:var(--green);border-radius:999px;padding:3px 11px}
 .survey h2{margin:10px 0 6px;font-size:20px;font-weight:900;letter-spacing:-.03em;line-height:1.4;word-break:keep-all}
@@ -679,6 +684,10 @@ function lockedItemHTML(it, i){
   h += '<div class="ifoot"><span></span>'+(next ? '<a class="nextl" href="#item-'+next.n+'">다음 '+CIRC[next.n]+' ↓</a>' : '<a class="nextl" href="#top">맨 위로 ↑</a>')+'</div></div></section>';
   return h;
 }
+function askHTML(){
+  var A = CONFIG.ask; if(!A || !A.url) return "";
+  return '<div class="askw"><a class="askb" href="'+esc(A.url)+'" target="_blank" rel="noopener" data-ask>'+(A.icon?'<span>'+esc(A.icon)+'</span>':'')+'<span>'+esc(A.label)+'</span><span>↗</span></a>'+(A.note?'<p class="askn">'+md(A.note)+'</p>':'')+'</div>';
+}
 function surveyHTML(){
   var S = CONFIG.survey;
   return '<section class="survey" id="survey">'+(S.kicker?'<span class="sk">'+esc(S.kicker)+'</span>':'')+'<h2>'+md(S.title||"")+'</h2>'+(S.body?'<p>'+md(S.body)+'</p>':'')+
@@ -799,7 +808,7 @@ function render(target){
     h += '<p class="chain">'+S.steps.map(function(s){ return '<a href="#item-'+s.item+'" data-step="'+s.item+'">"'+esc(s.text)+'"</a>'; }).join(' <span class="ar">→</span> ')+
          (S.finale?' <span class="ar">→</span> <strong>'+esc(S.finale)+'</strong>':'')+'</p>';
   }
-  h += '<div class="grid">'+ITEMS.map(function(it,i){ return tileHTML(it,i); }).join("")+'</div></section>';
+  h += '<div class="grid">'+ITEMS.map(function(it,i){ return tileHTML(it,i); }).join("")+'</div>'+askHTML()+'</section>';
 
   if(G.routes && G.routes.length && shown(G)){
     h += '<section class="block guide reveal" aria-label="보는 방법"><div class="bh"><span class="ic">❓</span>'+esc(G.heading||"")+'</div><div class="tabs">';
@@ -987,6 +996,7 @@ function bind(){
     if(e.target.closest("[data-endcta]")){ track("endcta_click"); return; }
     if(e.target.closest("[data-ytout]")){ track("live_youtube_out"); return; }
     if(e.target.closest("[data-replay]")){ track("replay_open"); return; }
+    if(e.target.closest("[data-ask]")){ track("ask_click"); return; }
     if(e.target.closest("[data-survey]")){ track("survey_click"); return; }
   });
   document.addEventListener("keydown", function(e){ if(e.key==="Escape" && current) closeItem(); });
