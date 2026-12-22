@@ -669,7 +669,8 @@ function tKind(it){ return (masked(it) && !it.final) ? (CONFIG.lockMask.kind || 
 function openText(it){ var t=at(it.openAt), hm=String(it.openAt||"").slice(11,16); return dateLabel(t)+(hm&&hm!=="00:00"?" "+hm:""); }
 /* 잠긴 자료 중 가장 먼저 열릴 것 (열리면 자동으로 그다음 자료로 넘어감) */
 function nextItem(){ return ITEMS.filter(isLocked).sort(function(a,b){ return at(a.openAt)-at(b.openAt); })[0] || null; }
-function nextText(it){ return remainText(at(it.openAt)-now())+" 뒤 공개"; }
+function kstDay(d){ return Math.floor((d.getTime()+KST)/86400000); }
+function nextText(it){ var d=kstDay(at(it.openAt))-kstDay(now()); return d>0 ? d+"일 뒤 공개" : "오늘 공개"; }   /* 달력 날짜 기준 (시간은 표시하지 않음) */
 function surveyOpen(){ var S=CONFIG.survey; if(!S||!S.url) return false; var u=at(S.until); return !u || now()<u; }
 function lockSig(){ return CONFIG.items.map(function(it){ return (shown(it)?"1":"0")+(isLocked(it)?"1":"0"); }).join("")+(surveyOpen()?"s":"")+(liveOn()?"L":"")+(replayOn()?"R":""); }
 ITEMS = ITEMS.filter(shown);
