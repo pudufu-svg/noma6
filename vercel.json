@@ -1,6 +1,6 @@
 {
   "trailingSlash": false,
   "rewrites": [
-    { "source": "/:slug(start|d6|d5|d3|d1|review|dday|gift|encore)", "destination": "/index.html" }
+    { "source": "/:slug(start|d7|d6|d5|d3|d2|d1|review|dday|gift|encore)", "destination": "/index.html" }
   ]
 }
