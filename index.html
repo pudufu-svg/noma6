@@ -593,6 +593,7 @@ function isLocked(it){ var t=at(it.openAt); return !!(t && now()<t); }
 /* config.js 의 lockMask: 잠긴 동안 제목·종류·문구·썸네일을 가림 (아직 안 정한 자료를 궁금하게) */
 function masked(it){ var M=CONFIG.lockMask; return !!(M && M.on!==false && isLocked(it) && it.mask!==false); }
 function tTitle(it){ return masked(it) ? (it.lockedTitle || CONFIG.lockMask.title || openText(it)+" 공개") : it.title; }   /* title 이 비어 있으면 열리는 날짜·시각을 제목 자리에 */
+function LI(it){ return esc(it.lockIcon||"🔒"); }   /* 잠금 아이콘 (자료마다 lockIcon 으로 바꿀 수 있음, 예: 선물은 🎁) */
 function dateTitle(it){ return masked(it) && !it.lockedTitle && !CONFIG.lockMask.title; }
 function tKind(it){ return (masked(it) && !it.final) ? (CONFIG.lockMask.kind || "비밀 자료") : (it.kind||""); }
 function openText(it){ var t=at(it.openAt), hm=String(it.openAt||"").slice(11,16); return dateLabel(t)+(hm&&hm!=="00:00"?" "+hm:""); }
@@ -659,22 +660,22 @@ function tileHTML(it, i){
   var mk = masked(it), isVid = !!it.video && !mk, nw = isNewItem(it), st = mk ? '' : storyFor(it.n), lk = isLocked(it);
   var cover = (it.thumb && !mk) ? '<img src="'+esc(it.thumb)+'" alt="" loading="lazy">' : (lk ? '' : '<span class="emo">'+esc(it.icon||"📎")+'</span>');
   if(isVid) cover += '<span class="pl">▶</span>';
-  if(lk) cover += '<span class="lk">🔒</span>';
+  if(lk) cover += '<span class="lk">'+LI(it)+'</span>';
   cover += '<span class="no">'+CIRC[it.n]+' '+esc(tKind(it))+'</span><span class="ck">✓</span>';
-  if(lk && it.final && !it.veil) cover += '<span class="veil">🔒 '+esc(openText(it))+' 공개</span>';   /* 공개 시각은 카드 아래 줄에 이미 나옴 → veil 문구가 있으면 그걸 씀 */
+  if(lk && it.final && !it.veil) cover += '<span class="veil">'+LI(it)+' '+esc(openText(it))+' 공개</span>';   /* 공개 시각은 카드 아래 줄에 이미 나옴 → veil 문구가 있으면 그걸 씀 */
   else if(it.veil) cover += '<span class="veil">'+esc(it.lockIcon||"🔒")+' '+esc(it.veil)+'</span>';
   return '<a class="gift'+(nw?' new':'')+(lk?' locked':'')+(it.final?' soon':'')+(it.variant?' v-'+esc(it.variant):'')+'" href="#item-'+it.n+'" data-tile="'+it.n+'" data-item="'+it.n+'" style="--i:'+i+'"><div class="gc">'+cover+'</div>'+
-         '<div class="gt">'+(dateTitle(it)?'':'<span class="tg">'+(lk?'🔒 '+esc(openText(it))+' 공개':nw?'NEW · 오늘 공개':esc(it.when||""))+'</span>')+'<h3>'+(dateTitle(it)?'🔒 ':'')+esc(tTitle(it))+'</h3>'+(st?'<p class="q">“'+esc(st)+'”</p>':'')+'</div></a>';
+         '<div class="gt">'+(dateTitle(it)?'':'<span class="tg">'+(lk?LI(it)+' '+esc(openText(it))+' 공개':nw?'NEW · 오늘 공개':esc(it.when||""))+'</span>')+'<h3>'+(dateTitle(it)?LI(it)+' ':'')+esc(tTitle(it))+'</h3>'+(st?'<p class="q">“'+esc(st)+'”</p>':'')+'</div></a>';
 }
 
 function lockedItemHTML(it, i){
   var next = ITEMS[i+1], st = masked(it) ? '' : storyFor(it.n), h = '';
   h += '<section class="item locked'+(it.final?' final':'')+(it.variant?' v-'+esc(it.variant):'')+'" id="item-'+it.n+'" data-n="'+it.n+'">';
   h += '<div class="ihead"><div class="cover"><div class="num">'+pad(it.n)+'</div><div class="rule"></div><div class="kind">'+esc(tKind(it))+'</div></div><div class="hbody"><div class="tags">';
-  h += (dateTitle(it)?'':'<span class="tag lk">🔒 '+esc(openText(it))+' 공개</span>')+'<span class="tag rec" hidden></span></div>';
+  h += (dateTitle(it)?'':'<span class="tag lk">'+LI(it)+' '+esc(openText(it))+' 공개</span>')+'<span class="tag rec" hidden></span></div>';
   if(st) h += '<p class="eyebrow">“'+esc(st)+'”</p>';
   h += '<h2 class="ititle">'+CIRC[it.n]+' '+esc(tTitle(it))+'</h2></div></div><div class="ibody">';
-  h += '<div class="lockbox"><span class="li">🔒</span><div><b>'+esc(openText(it))+'에 열립니다</b><p>'+md(it.lockedNote || CONFIG.lockedNote || "열리는 날 단톡방에서 먼저 알려드립니다.")+'</p></div></div>';
+  h += '<div class="lockbox"><span class="li">'+LI(it)+'</span><div><b>'+esc(openText(it))+'에 열립니다</b><p>'+md(it.lockedNote || CONFIG.lockedNote || "열리는 날 단톡방에서 먼저 알려드립니다.")+'</p></div></div>';
   h += '<div class="ifoot"><span></span>'+(next ? '<a class="nextl" href="#item-'+next.n+'">다음 '+CIRC[next.n]+' ↓</a>' : '<a class="nextl" href="#top">맨 위로 ↑</a>')+'</div></div></section>';
   return h;
 }
@@ -721,10 +722,10 @@ function bodyHTML(it, inModal){
   if(it.note && it.note.length) h += '<div class="note">'+it.note.map(function(p){ return '<p>'+md(p)+'</p>'; }).join("")+'</div>';
   return h;
 }
-function lockboxHTML(it){ return '<div class="lockbox"><span class="li">🔒</span><div><b>'+esc(openText(it))+'에 열립니다</b><p>'+md(it.lockedNote || CONFIG.lockedNote || "열리는 날 단톡방에서 먼저 알려드립니다.")+'</p></div></div>'; }
+function lockboxHTML(it){ return '<div class="lockbox"><span class="li">'+LI(it)+'</span><div><b>'+esc(openText(it))+'에 열립니다</b><p>'+md(it.lockedNote || CONFIG.lockedNote || "열리는 날 단톡방에서 먼저 알려드립니다.")+'</p></div></div>'; }
 function modalHTML(it){
   var lk = isLocked(it), i = ITEMS.indexOf(it), prev = ITEMS[i-1], next = ITEMS[i+1], h = '';
-  var kick = lk ? (dateTitle(it) ? '🔒 '+CIRC[it.n]+' '+esc(tKind(it)) : '🔒 '+esc(openText(it))+' 공개') : CIRC[it.n]+' '+esc(it.kind||"")+(it.when?' · '+esc(isNewItem(it)?"NEW · "+it.when:it.when):'');
+  var kick = lk ? (dateTitle(it) ? LI(it)+' '+CIRC[it.n]+' '+esc(tKind(it)) : LI(it)+' '+esc(openText(it))+' 공개') : CIRC[it.n]+' '+esc(it.kind||"")+(it.when?' · '+esc(isNewItem(it)?"NEW · "+it.when:it.when):'');
   h += '<div class="mtop"><div class="mti"><div class="mk'+(lk?' lk':'')+'">'+kick+'</div><h2 class="mt" id="mTitle">'+esc(tTitle(it))+'</h2></div>'+
        '<button class="mx" type="button" data-close aria-label="닫기">✕</button></div><div class="mbody">';
   h += lk ? lockboxHTML(it) : bodyHTML(it, true);
