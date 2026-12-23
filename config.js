@@ -133,12 +133,12 @@ const CONFIG = {
     {
       n: 2, slug: "d7", kind: "전자책", when: "12/29(화) 공개", date: "2026-12-29", openAt: "2026-12-29T17:00", thumb: "images/thumb-02.jpg",   /* D-7 */
       title: "사전 전자책 「블로그는 끝났다는 말, 저는 15년째 듣고 있습니다」",
-      cta:   { label: "전자책 PDF 열기", icon: "📕", url: "https://drive.google.com/file/d/1yWpj1cPkyuvaz3btvn-LjwZyW89ioxz0/view?usp=sharing" },   // 2027 올인원 D-7 전자책 (구글 드라이브)
-      preview: { type: "gdrive", id: "1yWpj1cPkyuvaz3btvn-LjwZyW89ioxz0",   // 위 cta 와 같은 드라이브 파일
+      cta:   { label: "전자책 PDF 열기", icon: "📕", url: "https://drive.google.com/file/d/17OzPfAW96LZUdY87fD44XnYDu1z5EfpT/view?usp=sharing" },   // 2027 올인원 D-7 전자책 (구글 드라이브)
+      preview: { type: "gdrive", id: "17OzPfAW96LZUdY87fD44XnYDu1z5EfpT",   // 위 cta 와 같은 드라이브 파일
                 label: "이 페이지에서 바로 읽기 (20쪽)" },
       links: [
         { label: "D-7 블로그는 끝났다는 말 저는 15년째 듣고 있습니다_2027 올인원.pdf", type: "pdf",
-          desc: "10분이면 읽습니다", domain: "Google Drive", url: "https://drive.google.com/file/d/1yWpj1cPkyuvaz3btvn-LjwZyW89ioxz0/view?usp=sharing" }
+          desc: "10분이면 읽습니다", domain: "Google Drive", url: "https://drive.google.com/file/d/17OzPfAW96LZUdY87fD44XnYDu1z5EfpT/view?usp=sharing" }
       ],
       guide: {
         time:  "10분",
